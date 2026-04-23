@@ -1,0 +1,47 @@
+-- This is for CS3431-D26-D01 class exercise 4 from Dezhen Zhang
+
+CREATE TABLE Publisher (
+   publisher_name VARCHAR, 
+   city VARCHA
+   R,
+   PRIMARY KEY(publisherName,city)
+);
+
+CREATE TABLE Course (
+    course_number INTEGER,
+    course_title VARCHAR,
+    PRIMARY KEY(course_number)
+);
+
+CREATE TABLE Textbook (
+    isbn CHAR(10),
+    book_title VARCHAR,
+    publisher_name VARCHAR NOT NULL,
+    PRIMARY KEY(isbn),
+    FOREIGN KEY (publisher_name) REFERENCES Publisher(publisher_name)
+);
+
+CREATE TABLE Uses (
+	course_num INTEGER,
+    textbook_isbn CHAR(10),
+    PRIMARY KEY (course_num, textbook_isbn),
+    FOREIGN KEY (course_num) REFERENCES Course(course_number),
+    FOREIGN KEY (textbook_isbn) REFERENCES Textbook(isbn)
+);
+-- Can't enforce the total participation of "Course" in "Uses".
+
+CREATE TABLE Chapter (
+    chapter-number INTEGER ,
+    chapter-title VARCHAR,
+    textbook_isbn CHAR(10),
+    PRIMARY KEY (chapter-number, isbn),
+    FOREIGN KEY  (textbook_isbn) REFERENCES Textbook(isbn)
+);
+
+CREATE TABLE  ChapterTopic(
+    topic VARCHAR,
+    chapter_num INTEGER ,
+    textbook_isbn CHAR(10),
+    PRIMARY KEY (topic, chapter_num, textbook_isbn),
+    FOREIGN KEY (chapter_num, textbook_isbn) REFERENCES Chapter(chapter-number, textbook_isbn)
+);
